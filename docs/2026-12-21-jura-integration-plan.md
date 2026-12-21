@@ -12,7 +12,7 @@
 
 ## Global Constraints
 
-- Domain `jura`; minimum Home Assistant `2026.12.0`; requirement `py-jura==0.3.0`.
+- Domain `jura`; minimum Home Assistant `2026.12.0`; requirement `py-jura==0.3.1`.
 - Until 0.3.0 is on PyPI, point the manifest requirement at the local checkout for testing. Never commit that, and never pip-install py-jura into a Home Assistant environment.
 - Never stay connected outside a poll or a drink started from Home Assistant.
 - Off after 90 s without adverts or connection. Status poll 60 s, during a drink 2 s, statistics 15 min.
@@ -291,4 +291,4 @@ Each step needs the user's go-ahead: it changes their Home Assistant.
 - [ ] **Step 1:** Run it in the local development instance against a fake machine: flow, entities, action, translations.
 - [ ] **Step 2:** On the home instance, note the three utility meters, remove the old integration, install this one, and point the meters at the new total.
 - [ ] **Step 3:** With the user at the machine: switch on (Power within 30 s, counts within 60 s), empty the water tank (Status within 70 s), brew one drink with `jura.brew`, connect the app between polls, switch off (Power off within 100 s).
-- [ ] **Step 4:** Restore the pinned `py-jura==0.3.0`, fix what was found with a test first, then ask before creating the GitHub repository.
+- [ ] **Step 4:** Restore the pinned `py-jura==0.3.1`, fix what was found with a test first, then ask before creating the GitHub repository.

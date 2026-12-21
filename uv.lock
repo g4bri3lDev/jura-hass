@@ -1479,7 +1479,7 @@ dev = [
 ]
 
 [package.metadata]
-requires-dist = [{ name = "py-jura", specifier = "==0.3.0" }]
+requires-dist = [{ name = "py-jura", specifier = "==0.3.1" }]
 
 [package.metadata.requires-dev]
 dev = [
@@ -2109,15 +2109,15 @@ wheels = [
 
 [[package]]
 name = "py-jura"
-version = "0.3.0"
+version = "0.3.1"
 source = { registry = "https://pypi.org/simple" }
 dependencies = [
     { name = "bleak" },
     { name = "bleak-retry-connector" },
 ]
-sdist = { url = "https://files.pythonhosted.org/packages/30/c0/93ec98e8ae22dab10360b9d3fe72a7df47774cd210996d6d18caa64d1e13/py_jura-0.3.0.tar.gz", hash = "sha256:eb158a6a9f83b708510a0e7a1009aad109a4aafe257451f448013ffbc0cd9ccb", size = 131460, upload-time = "2026-12-21T18:51:52.57Z" }
+sdist = { url = "https://files.pythonhosted.org/packages/d0/bb/610bead5f207f243130232445df3c47e4278b8768d4fbbe3b7e9b2cbd442/py_jura-0.3.1.tar.gz", hash = "sha256:6ed5933e6a637e5ac0980e5ac56810ec28fde4eb91f6e59b561553ce1954c319", size = 131523, upload-time = "2026-12-21T19:06:04.657Z" }
 wheels = [
-    { url = "https://files.pythonhosted.org/packages/00/22/b3a2827b35ba9a653cb9386e8e94ff36f3f54f15dbd15b227eba2347e0bb/py_jura-0.3.0-py3-none-any.whl", hash = "sha256:cc55fe79e671701f3393afaa72ae4256d1b26f93d493addfe9d246b404b6921f", size = 180457, upload-time = "2026-12-21T18:51:51.063Z" },
+    { url = "https://files.pythonhosted.org/packages/13/71/5a38e6ad14b6ce1114b52e578ff285c8b4c8a8f1bf24e2e5fe7b5e6580ad/py_jura-0.3.1-py3-none-any.whl", hash = "sha256:e9a9831e6fc69916d73726bc7dc50ca8d38be5f317b41d46fdf8417157af9d9b", size = 180610, upload-time = "2026-12-21T19:06:03.482Z" },
 ]
 
 [[package]]
