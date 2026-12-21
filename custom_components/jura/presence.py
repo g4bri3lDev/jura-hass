@@ -33,6 +33,7 @@ class JuraPresence:
         self._address = address
         self._listeners: list[Callable[[], None]] = []
         self._connections = 0
+        self._stopped = False
         self._cancel_timeout: CALLBACK_TYPE | None = None
         self.is_on = False
 
@@ -51,6 +52,7 @@ class JuraPresence:
 
         @callback
         def _stop() -> None:
+            self._stopped = True
             cancel_adverts()
             self._async_cancel_timeout()
 
@@ -74,7 +76,7 @@ class JuraPresence:
             yield
         finally:
             self._connections -= 1
-            if self.is_on:
+            if self.is_on and not self._stopped:
                 self._async_seen()
 
     @callback

@@ -170,5 +170,10 @@
         "default": "mdi:counter"
       }
     }
+  },
+  "services": {
+    "brew": {
+      "service": "mdi:coffee"
+    }
   }
 }

@@ -21,6 +21,7 @@ from py_jura import (
     MaintenanceStats,
 )
 
+from .brewing import JuraBrewer
 from .connection import JuraConnection
 from .const import (
     DOMAIN,
@@ -76,17 +77,22 @@ class JuraCoordinator[DataT](DataUpdateCoordinator[DataT]):
         return self._presence.async_add_listener(self._async_presence_changed)
 
     @callback
+    def async_refresh_soon(self) -> None:
+        """Read from the machine in the background."""
+        # Not eagerly: the first advert is announced before Home Assistant stores the
+        # device, so connecting right away would not find it.
+        self.config_entry.async_create_background_task(
+            self.hass,
+            self.async_refresh(),
+            f"{self.name} refresh",
+            eager_start=False,
+        )
+
+    @callback
     def _async_presence_changed(self) -> None:
         if self._presence.is_on:
             self.update_interval = self._interval
-            # Not eagerly: the first advert is announced before Home Assistant stores the
-            # device, so connecting right away would not find it.
-            self.config_entry.async_create_background_task(
-                self.hass,
-                self.async_refresh(),
-                f"{self.name} refresh",
-                eager_start=False,
-            )
+            self.async_refresh_soon()
         else:
             self.update_interval = None
             self._async_unsub_refresh()
@@ -159,6 +165,7 @@ class JuraRuntimeData:
 
     presence: JuraPresence
     connection: JuraConnection
+    brewer: JuraBrewer
     status: JuraStatusCoordinator
     statistics: JuraStatisticsCoordinator
 
@@ -170,6 +177,7 @@ class JuraRuntimeData:
         return cls(
             presence=presence,
             connection=connection,
+            brewer=JuraBrewer(hass, connection),
             status=JuraStatusCoordinator(hass, entry, presence, connection, "status"),
             statistics=JuraStatisticsCoordinator(
                 hass, entry, presence, connection, "statistics"

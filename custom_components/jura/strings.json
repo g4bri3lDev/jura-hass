@@ -268,14 +268,127 @@
     }
   },
   "exceptions": {
+    "already_brewing": {
+      "message": "The machine is already making a drink."
+    },
     "command_failed": {
       "message": "The machine did not accept the command: {error}"
     },
     "invalid_pin": {
       "message": "The machine needs a PIN or rejected the stored one."
     },
+    "machine_blocked": {
+      "message": "The machine needs attention first: {alerts}."
+    },
+    "machine_off": {
+      "message": "The machine is off, or the J.O.E. app is connected to it."
+    },
+    "option_not_supported": {
+      "message": "{product} has no {option} setting on this machine."
+    },
+    "product_not_supported": {
+      "message": "{machine} cannot make this drink: {product}."
+    },
     "update_failed": {
       "message": "Could not read from the machine: {error}"
+    },
+    "value_not_supported": {
+      "message": "{value} is not a valid {option} for {product}. Allowed: {allowed}."
+    }
+  },
+  "selector": {
+    "product": {
+      "options": {
+        "americano": "Americano",
+        "cafe_barista": "Caffè Barista",
+        "cappuccino": "Cappuccino",
+        "cappuccino_big": "Large cappuccino",
+        "chocolate_milk_foam": "Chocolate milk foam",
+        "coffee": "Coffee",
+        "coffee_big": "Large coffee",
+        "cortado": "Cortado",
+        "espresso": "Espresso",
+        "espresso_doppio": "Espresso doppio",
+        "espresso_macchiato": "Espresso macchiato",
+        "flat_white": "Flat white",
+        "hot_water": "Hot water",
+        "hot_water_big": "Large hot water",
+        "hot_water_green_tea": "Hot water for green tea",
+        "latte_macchiato": "Latte macchiato",
+        "latte_macchiato_big": "Large latte macchiato",
+        "long_black": "Long black",
+        "lungo_barista": "Lungo barista",
+        "milk_big": "Large milk",
+        "milk_coffee": "Milk coffee",
+        "milk_coffee_big": "Large milk coffee",
+        "milk_foam": "Milk foam",
+        "milk_portion": "Milk portion",
+        "mocaccino": "Mocaccino",
+        "pot": "Pot of coffee",
+        "pot_speed": "Pot of coffee (fast)",
+        "raf_coffee": "Raf coffee",
+        "ristretto": "Ristretto",
+        "two_cafe_baristas": "Two Caffè Barista",
+        "two_cappuccini": "Two cappuccini",
+        "two_coffees": "Two coffees",
+        "two_coffees_ena": "Two coffees (double preparation)",
+        "two_cortados": "Two cortados",
+        "two_espressi": "Two espressi",
+        "two_espressi_ena": "Two espressi (double preparation)",
+        "two_espresso_macchiati": "Two espresso macchiati",
+        "two_flat_whites": "Two flat whites",
+        "two_latte_macchiati": "Two latte macchiati",
+        "two_lungo_baristas": "Two lungo baristas",
+        "two_lungos": "Two lungos",
+        "two_milk_coffees": "Two milk coffees",
+        "two_milk_foam": "Two milk foam",
+        "two_milk_portions": "Two milk portions",
+        "two_ristretti": "Two ristretti",
+        "xl_lungo": "XL lungo"
+      }
+    },
+    "temperature": {
+      "options": {
+        "high": "High",
+        "low": "Low",
+        "normal": "Normal"
+      }
+    }
+  },
+  "services": {
+    "brew": {
+      "description": "Makes a drink. Settings that are left out use the defaults of the machine.",
+      "fields": {
+        "device_id": {
+          "description": "The machine that makes the drink.",
+          "name": "Machine"
+        },
+        "milk": {
+          "description": "How long milk or milk foam flows. JURA machines measure it in seconds.",
+          "name": "Milk"
+        },
+        "milk_break": {
+          "description": "The pause between milk and coffee.",
+          "name": "Milk break"
+        },
+        "product": {
+          "description": "The drink to make. Not every machine offers all of them.",
+          "name": "Drink"
+        },
+        "strength": {
+          "description": "The coffee strength. The highest level depends on the machine.",
+          "name": "Strength"
+        },
+        "temperature": {
+          "description": "The brewing temperature.",
+          "name": "Temperature"
+        },
+        "water": {
+          "description": "The amount of water, in steps of 5 ml.",
+          "name": "Water"
+        }
+      },
+      "name": "Brew"
     }
   }
 }

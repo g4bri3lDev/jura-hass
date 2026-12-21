@@ -1,0 +1,95 @@
+brew:
+  fields:
+    device_id:
+      required: true
+      selector:
+        device:
+          integration: jura
+    product:
+      required: true
+      selector:
+        select:
+          translation_key: product
+          mode: dropdown
+          options:
+            - ristretto
+            - espresso
+            - coffee
+            - cappuccino
+            - milk_coffee
+            - espresso_macchiato
+            - latte_macchiato
+            - milk_foam
+            - milk_portion
+            - pot
+            - hot_water
+            - two_ristretti
+            - two_espressi
+            - two_coffees
+            - two_cappuccini
+            - two_milk_coffees
+            - two_espresso_macchiati
+            - two_latte_macchiati
+            - two_milk_foam
+            - two_milk_portions
+            - hot_water_green_tea
+            - flat_white
+            - lungo_barista
+            - espresso_doppio
+            - two_flat_whites
+            - two_lungo_baristas
+            - cafe_barista
+            - americano
+            - mocaccino
+            - cortado
+            - raf_coffee
+            - long_black
+            - chocolate_milk_foam
+            - two_espressi_ena
+            - xl_lungo
+            - coffee_big
+            - cappuccino_big
+            - milk_coffee_big
+            - two_coffees_ena
+            - latte_macchiato_big
+            - two_cafe_baristas
+            - two_lungos
+            - milk_big
+            - two_cortados
+            - pot_speed
+            - hot_water_big
+    strength:
+      selector:
+        number:
+          min: 1
+          max: 10
+          mode: box
+    water:
+      selector:
+        number:
+          min: 15
+          max: 480
+          unit_of_measurement: ml
+          mode: box
+    milk:
+      selector:
+        number:
+          min: 0
+          max: 120
+          unit_of_measurement: s
+          mode: box
+    milk_break:
+      selector:
+        number:
+          min: 0
+          max: 120
+          unit_of_measurement: s
+          mode: box
+    temperature:
+      selector:
+        select:
+          translation_key: temperature
+          options:
+            - low
+            - normal
+            - high

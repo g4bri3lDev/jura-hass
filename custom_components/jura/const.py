@@ -20,3 +20,8 @@ RETRY_INTERVAL: Final = timedelta(seconds=60)
 STATUS_TIMEOUT: Final = 30
 STATISTICS_TIMEOUT: Final = 90
 COMMAND_TIMEOUT: Final = 30
+
+# Seconds between progress reads, for a drink to start, and for the whole drink
+PROGRESS_INTERVAL: Final = 2
+START_TIMEOUT: Final = 20
+BREW_TIMEOUT: Final = 5 * 60
