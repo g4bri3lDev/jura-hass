@@ -14,3 +14,8 @@ PRESENCE_TIMEOUT: Final = timedelta(seconds=90)
 
 STATUS_INTERVAL: Final = timedelta(seconds=60)
 STATISTICS_INTERVAL: Final = timedelta(minutes=15)
+RETRY_INTERVAL: Final = timedelta(seconds=60)
+
+# Seconds for connecting and reading. Reading all counts takes 10 to 20 seconds.
+STATUS_TIMEOUT: Final = 30
+STATISTICS_TIMEOUT: Final = 90

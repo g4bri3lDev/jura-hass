@@ -1,13 +1,20 @@
 """Tests for the JURA integration."""
 
+from datetime import timedelta
+
 from bleak.backends.device import BLEDevice
 from bleak.backends.scanner import AdvertisementData
 from bluetooth_data_tools import monotonic_time_coarse
+from freezegun.api import FrozenDateTimeFactory
 from homeassistant.components.bluetooth import BluetoothServiceInfoBleak
+from homeassistant.const import CONF_ADDRESS, CONF_PIN
 from homeassistant.core import HomeAssistant
+from pytest_homeassistant.common import MockConfigEntry, async_fire_time_changed
 from pytest_homeassistant.components.bluetooth import (
     inject_bluetooth_service_info_bleak,
 )
+
+from custom_components.jura.const import CONF_ARTICLE_NUMBER, DOMAIN
 
 ADDRESS = "AA:BB:CC:DD:EE:FF"
 NAME = "TT214H BlueFrog"
@@ -66,3 +73,29 @@ def inject_advert(
     inject_bluetooth_service_info_bleak(
         hass, service_info(manufacturer_data, name=name, address=address, age=age)
     )
+
+
+def make_entry(pin: str | None = None) -> MockConfigEntry:
+    """Return a config entry for the test machine."""
+    data = {CONF_ADDRESS: ADDRESS, CONF_ARTICLE_NUMBER: ARTICLE_NUMBER}
+    if pin is not None:
+        data[CONF_PIN] = pin
+    return MockConfigEntry(domain=DOMAIN, unique_id=ADDRESS, title="E8", data=data)
+
+
+async def advance(
+    hass: HomeAssistant,
+    freezer: FrozenDateTimeFactory,
+    seconds: float,
+    *,
+    on: bool = False,
+) -> None:
+    """Move time forward in steps of at most 30 seconds; keep advertising if on."""
+    while seconds > 0:
+        step = min(seconds, 30)
+        seconds -= step
+        freezer.tick(timedelta(seconds=step))
+        if on:
+            inject_advert(hass)
+        async_fire_time_changed(hass)
+        await hass.async_block_till_done(wait_background_tasks=True)

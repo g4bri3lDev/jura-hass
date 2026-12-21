@@ -1,25 +1,14 @@
 """Tests for the on/off detection."""
 
-from datetime import timedelta
 import logging
 from unittest.mock import Mock
 
-from freezegun.api import FrozenDateTimeFactory
 from homeassistant.core import HomeAssistant
 import pytest
-from pytest_homeassistant.common import async_fire_time_changed
 
 from custom_components.jura.presence import JuraPresence
 
-from . import ADDRESS, inject_advert
-
-
-async def advance(
-    hass: HomeAssistant, freezer: FrozenDateTimeFactory, seconds: float
-) -> None:
-    freezer.tick(timedelta(seconds=seconds))
-    async_fire_time_changed(hass)
-    await hass.async_block_till_done()
+from . import ADDRESS, advance, inject_advert
 
 
 @pytest.fixture

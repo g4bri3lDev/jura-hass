@@ -31,7 +31,7 @@ class JuraPresence:
         """Initialize the presence tracker."""
         self._hass = hass
         self._address = address
-        self._listeners: set[Callable[[], None]] = set()
+        self._listeners: list[Callable[[], None]] = []
         self._connections = 0
         self._cancel_timeout: CALLBACK_TYPE | None = None
         self.is_on = False
@@ -58,9 +58,12 @@ class JuraPresence:
 
     @callback
     def async_add_listener(self, listener: Callable[[], None]) -> CALLBACK_TYPE:
-        """Call listener whenever the machine is switched on or off."""
-        self._listeners.add(listener)
-        return lambda: self._listeners.discard(listener)
+        """Call listener whenever the machine is switched on or off.
+
+        Listeners are called in the order they were added.
+        """
+        self._listeners.append(listener)
+        return lambda: self._listeners.remove(listener)
 
     @contextmanager
     def connected(self) -> Iterator[None]:

@@ -7,6 +7,8 @@ from habluetooth import get_manager
 from homeassistant.core import HomeAssistant
 import pytest
 
+from .fake_machine import FakeMachine
+
 
 @pytest.fixture
 async def stop_bluetooth_manager(hass: HomeAssistant) -> AsyncGenerator[None]:
@@ -33,3 +35,14 @@ def no_discovery() -> Generator[None]:
         "homeassistant.components.bluetooth.manager.discovery_flow.async_create_flow"
     ):
         yield
+
+
+@pytest.fixture
+def machine() -> Generator[FakeMachine]:
+    """Replace the connection to the machine."""
+    fake = FakeMachine()
+    with patch(
+        "custom_components.jura.connection.JuraMachine.from_ble_device",
+        fake.from_ble_device,
+    ):
+        yield fake
