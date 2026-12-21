@@ -11,7 +11,19 @@ from .fake_machine import FakeMachine
 
 
 @pytest.fixture
-async def stop_bluetooth_manager(hass: HomeAssistant) -> AsyncGenerator[None]:
+def freeze_first(request: pytest.FixtureRequest) -> None:
+    """Freeze the clock before Home Assistant starts, in tests that use a frozen clock.
+
+    Otherwise the clock jumps while its bluetooth timers run, and they fire at random.
+    """
+    if "freezer" in request.fixturenames:
+        request.getfixturevalue("freezer")
+
+
+@pytest.fixture
+async def stop_bluetooth_manager(
+    freeze_first: None, hass: HomeAssistant
+) -> AsyncGenerator[None]:
     """Stop Home Assistant's bluetooth manager after its config entry is unloaded.
 
     Otherwise its timer trips the check for leftover timers, which should stay active
