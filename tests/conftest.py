@@ -29,8 +29,11 @@ def auto_enable_bluetooth(stop_bluetooth_manager: None, enable_bluetooth: None) 
 
 
 @pytest.fixture(autouse=True)
-def no_discovery() -> Generator[None]:
-    """Keep adverts from starting config flows; overridden in the config flow tests."""
+def no_discovery(request: pytest.FixtureRequest) -> Generator[None]:
+    """Keep adverts from starting config flows, unless marked with real_discovery."""
+    if request.node.get_closest_marker("real_discovery"):
+        yield
+        return
     with patch(
         "homeassistant.components.bluetooth.manager.discovery_flow.async_create_flow"
     ):

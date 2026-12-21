@@ -1,0 +1,57 @@
+{
+  "config": {
+    "abort": {
+      "already_configured": "This machine is already configured.",
+      "no_devices_found": "No unconfigured machines are in range. Switch the machine on, close the J.O.E. app, and make sure a Bluetooth adapter or proxy is nearby.",
+      "not_supported": "This machine model is not supported.",
+      "reauth_successful": "The PIN was updated."
+    },
+    "error": {
+      "cannot_connect": "Could not connect. Make sure the machine is on, the J.O.E. app is closed, and a Bluetooth adapter or proxy with a free connection slot is nearby.",
+      "cannot_identify": "The machine did not report its model. Make sure it is on and the J.O.E. app is closed, then try again.",
+      "invalid_auth": "The machine rejected the PIN.",
+      "invalid_pin": "The PIN must have 1 to 4 digits.",
+      "unknown": "Unexpected error. Check the Home Assistant log for details."
+    },
+    "flow_title": "{name}",
+    "step": {
+      "bluetooth_confirm": {
+        "description": "Do you want to set up {name}?"
+      },
+      "pin": {
+        "data": {
+          "pin": "PIN"
+        },
+        "data_description": {
+          "pin": "The PIN set for Smart Connect on the machine."
+        },
+        "description": "This machine is protected by a PIN."
+      },
+      "reauth_confirm": {
+        "data": {
+          "pin": "PIN"
+        },
+        "data_description": {
+          "pin": "The PIN set for Smart Connect on the machine."
+        },
+        "description": "{name} needs a PIN, or rejected the stored one."
+      },
+      "user": {
+        "data": {
+          "address": "Machine"
+        },
+        "data_description": {
+          "address": "The machine to set up. Only machines that are switched on are listed."
+        }
+      }
+    }
+  },
+  "exceptions": {
+    "invalid_pin": {
+      "message": "The machine needs a PIN or rejected the stored one."
+    },
+    "update_failed": {
+      "message": "Could not read from the machine: {error}"
+    }
+  }
+}

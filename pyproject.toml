@@ -36,6 +36,7 @@ asyncio_default_fixture_loop_scope = "function"
 addopts = "-p no:respx --cov=custom_components.jura --cov-report=term-missing"
 pythonpath = ["."]
 testpaths = ["tests"]
+markers = ["real_discovery: let adverts start config flows"]
 norecursedirs = [".git", ".venv", "config"]
 
 [tool.ruff]
