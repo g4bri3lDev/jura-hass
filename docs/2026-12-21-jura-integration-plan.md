@@ -6,7 +6,7 @@
 
 **Architecture:** `JuraPresence` turns adverts into on/off. `JuraConnection` opens short, serialized py-jura sessions. Two `DataUpdateCoordinator`s poll through it while the machine is on. Entities only read from those three objects.
 
-**Tech Stack:** Home Assistant 2026.12.3, Python 3.14.2+, py-jura 0.3.0, pytest-homeassistant-custom-component, ruff, mypy strict.
+**Tech Stack:** Home Assistant 2026.12.3, Python 3.14.2+, py-jura 0.3.0, pytest-homeassistant-custom-component (the release that pins Home Assistant 2026.12.3), ruff, mypy strict.
 
 **Spec:** `docs/2026-12-21-jura-integration-design.md`
 
@@ -169,6 +169,7 @@ async def test_setup_while_machine_is_off(hass, machine): ... # entry LOADED, po
 async def test_unload(hass, machine): ...                     # no timers or callbacks left
 async def test_default_entities(hass, machine): ...           # exactly 6 enabled on the E8
 async def test_descaling_appears_when_reported(hass, machine): ...
+async def test_descaling_restored_while_off(hass, machine): ...  # in the entity registry: created at setup with its last value
 async def test_counts_survive_switch_off_and_restart(hass, machine): ...  # 8737 kept in both cases
 async def test_count_never_drops_to_zero_on_failed_read(hass, machine): ...
 async def test_switch_off_button(hass, machine): ...          # shutdown() called; unavailable while off; failure: HomeAssistantError
@@ -176,7 +177,7 @@ async def test_diagnostics(hass, machine, snapshot): ...      # address, serial 
 ```
 
 - [ ] **Step 2:** Run them. Expected: FAIL.
-- [ ] **Step 3:** Implement. Counts and percentages use `RestoreSensor` and ignore coordinator availability. Total drinks: `TOTAL_INCREASING`. Percentages: diagnostic. Per-drink counts: disabled by default. The device gets model, article number and, after the first statistics read, both firmware versions.
+- [ ] **Step 3:** Implement. Counts and percentages use `RestoreSensor` and ignore coordinator availability; a fresh reading replaces the restored value. Power, Status and the button restore nothing. Descaling is created when first reported, or at setup if the entity registry already has it. Total drinks: `TOTAL_INCREASING`. Percentages: diagnostic. Per-drink counts: disabled by default. The device gets model, article number and, after the first statistics read, both firmware versions.
 - [ ] **Step 4:** Run everything. Expected: PASS. Commit `feat: add entities and diagnostics`.
 
 ### Task 6: Brewing
