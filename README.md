@@ -15,12 +15,16 @@ Only the JURA E8 (EF533) has been tested. The other models known to [py-jura](ht
 ## Installation
 
 1. If another integration with the domain `jura` is installed, remove its device and the integration first.
-2. In HACS, add this repository as a custom repository of the type *Integration*, install **JURA** and restart Home Assistant.
-3. Switch the machine on and close the J.O.E. app. The machine appears under **Settings > Devices & services**. If not, choose **Add integration > JURA**.
+2. Under **Settings → Marketplace**, add this repository as a custom repository of the type *Integration* and install it, or use this button:
+
+   [![Open your Home Assistant instance and open this repository in the Marketplace.](https://my.home-assistant.io/badges/hacs_repository.svg)](https://my.home-assistant.io/redirect/hacs_repository/?owner=g4bri3lDev&repository=jura-hass&category=integration)
+
+3. Restart Home Assistant.
+4. Switch the machine on and close the J.O.E. app. The machine appears under **Settings → Devices & services**. If not, choose **Add integration → JURA**.
 
 If a PIN is set on the machine, Home Assistant asks for it.
 
-To remove it, delete the machine under **Settings > Devices & services > JURA**, then remove the integration in HACS and restart.
+To remove it, delete the machine under **Settings → Devices & services → JURA**, then remove the integration in the Marketplace and restart.
 
 ## Entities
 
