@@ -1,0 +1,56 @@
+# Tooling config only. Home Assistant loads custom_components/jura from disk.
+[project]
+name = "jura-hass"
+version = "0.0.0"
+requires-python = ">=3.14.2"
+# Mirrors manifest.json "requirements".
+dependencies = ["py-jura==0.3.0"]
+
+[dependency-groups]
+# pytest-homeassistant pins the Home Assistant version under test. Its bluetooth extra
+# brings what the bluetooth and usb components need to be imported.
+dev = [
+    "pytest-homeassistant[bluetooth]==2026.12.3",
+    "pytest-cov==7.1.0",
+    "ruff==0.17.6",
+    "mypy==2.4.1",
+]
+
+[tool.uv]
+package = false
+
+[tool.mypy]
+# Strict typing for the integration itself, like Home Assistant core requires.
+strict = true
+files = ["custom_components"]
+disallow_any_generics = true
+warn_unreachable = true
+explicit_package_bases = true
+namespace_packages = true
+mypy_path = "."
+
+[tool.pytest.ini_options]
+asyncio_mode = "auto"
+asyncio_default_fixture_loop_scope = "function"
+# Let Home Assistant install its httpx alias before respx is imported.
+addopts = "-p no:respx --cov=custom_components.jura --cov-report=term-missing"
+pythonpath = ["."]
+testpaths = ["tests"]
+norecursedirs = [".git", ".venv", "config"]
+
+[tool.ruff]
+target-version = "py314"
+exclude = [".venv", "config"]
+
+[tool.ruff.lint]
+select = ["ASYNC", "B", "C4", "D", "E", "F", "FLY", "G", "I", "ISC", "LOG", "PGH", "PIE", "PT", "RET", "RSE", "RUF", "SIM", "SLOT", "T20", "TID", "TRY", "UP", "W"]
+ignore = ["D202", "D203", "D213", "D406", "D407", "E501", "TRY003", "TRY300", "TRY400"]
+
+[tool.ruff.lint.isort]
+force-sort-within-sections = true
+known-first-party = ["custom_components", "tests"]
+combine-as-imports = true
+split-on-trailing-comma = false
+
+[tool.ruff.lint.per-file-ignores]
+"tests/*" = ["D1"]

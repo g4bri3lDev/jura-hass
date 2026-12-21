@@ -6,7 +6,7 @@
 
 **Architecture:** `JuraPresence` turns adverts into on/off. `JuraConnection` opens short, serialized py-jura sessions. Two `DataUpdateCoordinator`s poll through it while the machine is on. Entities only read from those three objects.
 
-**Tech Stack:** Home Assistant 2026.12.3, Python 3.14.2+, py-jura 0.3.0, pytest-homeassistant-custom-component (the release that pins Home Assistant 2026.12.3), ruff, mypy strict.
+**Tech Stack:** Home Assistant 2026.12.3, Python 3.14.2+, py-jura 0.3.0, pytest-homeassistant[bluetooth] 2026.12.3, ruff, mypy strict.
 
 **Spec:** `docs/2026-12-21-jura-integration-design.md`
 
@@ -18,7 +18,7 @@
 - Off after 90 s without adverts or connection. Status poll 60 s, during a drink 2 s, statistics 15 min.
 - `has_entity_name`, translation keys for names, states, icons and exceptions. `PARALLEL_UPDATES = 0` for sensors, `1` for the button.
 - Schemas use `probatio`, as core does since 2026.12.
-- Tooling, CI and ruff/mypy settings copied from `steamvr-lighthouse-hass`. Conventional Commits.
+- Tooling, CI and ruff/mypy settings follow `munich-parking-hass`. Conventional Commits.
 
 ## Review Focus
 
@@ -54,27 +54,39 @@
 - [ ] **Step 2:** Write the failing tests, parametrized over real `Alert`s from `MACHINES[15084].alerts`:
 
 ```python
-@pytest.mark.parametrize(("bits", "expected"), [
-    ([13, 36, 37], JuraStatus.READY),            # recorded from the idle E8
-    ([1], JuraStatus.FILL_WATER),
-    ([1, 2], JuraStatus.FILL_WATER),             # most urgent wins
-    ([2], JuraStatus.EMPTY_GROUNDS),
-    ([3], JuraStatus.EMPTY_TRAY),
-    ([0], JuraStatus.INSERT_TRAY),
-    ([10], JuraStatus.NO_BEANS),                 # not blocking, still shown
-    ([30], JuraStatus.NEEDS_ATTENTION),
-    ([12], JuraStatus.STARTING), ([17], JuraStatus.STARTING),  # heating_up, please_wait
-])
+@pytest.mark.parametrize(
+    ("bits", "expected"),
+    [
+        ([13, 36, 37], JuraStatus.READY),  # recorded from the idle E8
+        ([1], JuraStatus.FILL_WATER),
+        ([1, 2], JuraStatus.FILL_WATER),  # most urgent wins
+        ([2], JuraStatus.EMPTY_GROUNDS),
+        ([3], JuraStatus.EMPTY_TRAY),
+        ([0], JuraStatus.INSERT_TRAY),
+        ([10], JuraStatus.NO_BEANS),  # not blocking, still shown
+        ([30], JuraStatus.NEEDS_ATTENTION),
+        ([12], JuraStatus.STARTING),
+        ([17], JuraStatus.STARTING),  # heating_up, please_wait
+    ],
+)
 def test_alerts(bits, expected): ...
 
-@pytest.mark.parametrize(("state", "expected"), [
-    (0x39, JuraStatus.STARTING), (0x3C, JuraStatus.BREWING), (0x3E, JuraStatus.DONE),
-    (0x25, JuraStatus.BREWING),                  # any other active state
-    (0x00, JuraStatus.READY), (0x2A, JuraStatus.READY),
-])
+
+@pytest.mark.parametrize(
+    ("state", "expected"),
+    [
+        (0x39, JuraStatus.STARTING),
+        (0x3C, JuraStatus.BREWING),
+        (0x3E, JuraStatus.DONE),
+        (0x25, JuraStatus.BREWING),  # any other active state
+        (0x00, JuraStatus.READY),
+        (0x2A, JuraStatus.READY),
+    ],
+)
 def test_progress(state, expected): ...
 
-def test_alert_beats_progress():                 # water runs out during a drink
+
+def test_alert_beats_progress():  # water runs out during a drink
     assert derive_status([FILL_WATER], BrewProgress(0x3C, 4)) is JuraStatus.FILL_WATER
 ```
 
@@ -91,12 +103,22 @@ def test_alert_beats_progress():                 # water runs out during a drink
 - [ ] **Step 1:** Write the failing tests (time moved with `async_fire_time_changed`):
 
 ```python
-async def test_on_at_first_advert(hass): ...            # is_on False, inject, True, listener called once
-async def test_identical_adverts_keep_it_on(hass): ...  # inject every 60 s for 5 min: stays on, no more listener calls
-async def test_off_after_90_seconds(hass): ...          # 89 s: on; 91 s: off, listener called
-async def test_connection_counts_as_presence(hass): ... # inside connected() for 5 min: on; 91 s after leaving: off
-async def test_seen_before_start(hass): ...             # async_last_service_info younger than 90 s: on right after start
-async def test_app_holds_connection(hass, caplog): ...  # silence: off, nothing logged above INFO
+async def test_on_at_first_advert(
+    hass,
+): ...  # is_on False, inject, True, listener called once
+async def test_identical_adverts_keep_it_on(
+    hass,
+): ...  # inject every 60 s for 5 min: stays on, no more listener calls
+async def test_off_after_90_seconds(hass): ...  # 89 s: on; 91 s: off, listener called
+async def test_connection_counts_as_presence(
+    hass,
+): ...  # inside connected() for 5 min: on; 91 s after leaving: off
+async def test_seen_before_start(
+    hass,
+): ...  # async_last_service_info younger than 90 s: on right after start
+async def test_app_holds_connection(
+    hass, caplog
+): ...  # silence: off, nothing logged above INFO
 ```
 
 - [ ] **Step 2:** Run them. Expected: FAIL, no module `presence`.
@@ -117,13 +139,24 @@ async def test_app_holds_connection(hass, caplog): ...  # silence: off, nothing 
 - [ ] **Step 1:** Write the failing tests:
 
 ```python
-async def test_polls_only_while_on(hass, machine): ...        # off: 0 sessions in 1 h; on: status and statistics read at once
-async def test_intervals(hass, machine): ...                  # 10 min on: 11 status reads, 1 statistics read
-async def test_sessions_never_overlap(hass, machine): ...     # both refreshed together: fake asserts max 1 open session
+async def test_polls_only_while_on(
+    hass, machine
+): ...  # off: 0 sessions in 1 h; on: status and statistics read at once
+async def test_intervals(
+    hass, machine
+): ...  # 10 min on: 11 status reads, 1 statistics read
+async def test_sessions_never_overlap(
+    hass, machine
+): ...  # both refreshed together: fake asserts max 1 open session
 async def test_disconnects_after_every_read(hass, machine): ...
-async def test_errors_become_update_failed(hass, machine, caplog): ...
+async def test_errors_become_update_failed(hass, machine, caplog):
+    ...
     # JuraError, BleakError, TimeoutError: last_update_success False, logged once over 3 failures, recovers
-async def test_rejected_pin_starts_reauth(hass, machine): ... # InvalidPinError: ConfigEntryAuthFailed
+
+
+async def test_rejected_pin_starts_reauth(
+    hass, machine
+): ...  # InvalidPinError: ConfigEntryAuthFailed
 ```
 
 - [ ] **Step 2:** Run them. Expected: FAIL, modules missing.
@@ -139,17 +172,26 @@ async def test_rejected_pin_starts_reauth(hass, machine): ... # InvalidPinError:
 - [ ] **Step 1:** Write the failing tests, each ending in the named result:
 
 ```python
-async def test_discovery(hass, machine): ...                  # confirm, then entry "E8" with article 15084
-async def test_discovery_without_manufacturer_data(hass, machine): ...
+async def test_discovery(
+    hass, machine
+): ...  # confirm, then entry "E8" with article 15084
+async def test_discovery_without_manufacturer_data(hass, machine):
+    ...
     # async_request_active_scan awaited once on confirm, then entry; still nothing: error "cannot_identify"
-async def test_unsupported_model(hass): ...                   # abort "not_supported"
-async def test_pin_required(hass, machine): ...               # 0x00AC: PIN form; wrong PIN: error "invalid_auth"; right PIN: entry
-async def test_malformed_pin(hass, machine): ...              # "12a4": error "invalid_pin", no connection attempt
+
+
+async def test_unsupported_model(hass): ...  # abort "not_supported"
+async def test_pin_required(
+    hass, machine
+): ...  # 0x00AC: PIN form; wrong PIN: error "invalid_auth"; right PIN: entry
+async def test_malformed_pin(
+    hass, machine
+): ...  # "12a4": error "invalid_pin", no connection attempt
 async def test_cannot_connect_then_recovers(hass, machine): ...
-async def test_user_flow(hass, machine): ...                  # lists only unconfigured TT214H devices
-async def test_user_flow_no_devices(hass): ...                # abort "no_devices_found"
+async def test_user_flow(hass, machine): ...  # lists only unconfigured TT214H devices
+async def test_user_flow_no_devices(hass): ...  # abort "no_devices_found"
 async def test_already_configured(hass): ...
-async def test_reauth(hass, machine): ...                     # new PIN stored, abort "reauth_successful"
+async def test_reauth(hass, machine): ...  # new PIN stored, abort "reauth_successful"
 ```
 
 - [ ] **Step 2:** Run them. Expected: FAIL.
@@ -165,15 +207,25 @@ async def test_reauth(hass, machine): ...                     # new PIN stored, 
 - [ ] **Step 1:** Write the failing tests:
 
 ```python
-async def test_setup_while_machine_is_off(hass, machine): ... # entry LOADED, power off, status unavailable
-async def test_unload(hass, machine): ...                     # no timers or callbacks left
-async def test_default_entities(hass, machine): ...           # exactly 6 enabled on the E8
+async def test_setup_while_machine_is_off(
+    hass, machine
+): ...  # entry LOADED, power off, status unavailable
+async def test_unload(hass, machine): ...  # no timers or callbacks left
+async def test_default_entities(hass, machine): ...  # exactly 6 enabled on the E8
 async def test_descaling_appears_when_reported(hass, machine): ...
-async def test_descaling_restored_while_off(hass, machine): ...  # in the entity registry: created at setup with its last value
-async def test_counts_survive_switch_off_and_restart(hass, machine): ...  # 8737 kept in both cases
+async def test_descaling_restored_while_off(
+    hass, machine
+): ...  # in the entity registry: created at setup with its last value
+async def test_counts_survive_switch_off_and_restart(
+    hass, machine
+): ...  # 8737 kept in both cases
 async def test_count_never_drops_to_zero_on_failed_read(hass, machine): ...
-async def test_switch_off_button(hass, machine): ...          # shutdown() called; unavailable while off; failure: HomeAssistantError
-async def test_diagnostics(hass, machine, snapshot): ...      # address, serial and machine number, PIN redacted
+async def test_switch_off_button(
+    hass, machine
+): ...  # shutdown() called; unavailable while off; failure: HomeAssistantError
+async def test_diagnostics(
+    hass, machine, snapshot
+): ...  # address, serial and machine number, PIN redacted
 ```
 
 - [ ] **Step 2:** Run them. Expected: FAIL.
@@ -189,19 +241,35 @@ async def test_diagnostics(hass, machine, snapshot): ...      # address, serial 
 - [ ] **Step 1:** Write the failing tests, all through `hass.services.async_call(DOMAIN, "brew", ...)`:
 
 ```python
-async def test_defaults(hass, machine): ...                   # brew(Product.CAPPUCCINO) with every option None
-async def test_all_options(hass, machine): ...                # strength=6, water_ml=60, milk_ml=14, temperature=HIGH
-async def test_unsupported_product(hass, machine): ...        # mocaccino: ServiceValidationError, no session opened
-async def test_value_out_of_range(hass, machine): ...         # strength 11: ServiceValidationError, no session opened
-async def test_machine_off(hass, machine): ...                # HomeAssistantError "machine_off"
-async def test_machine_blocked(hass, machine): ...            # MachineBlockedError: message names "fill water"
+async def test_defaults(
+    hass, machine
+): ...  # brew(Product.CAPPUCCINO) with every option None
+async def test_all_options(
+    hass, machine
+): ...  # strength=6, water_ml=60, milk_ml=14, temperature=HIGH
+async def test_unsupported_product(
+    hass, machine
+): ...  # mocaccino: ServiceValidationError, no session opened
+async def test_value_out_of_range(
+    hass, machine
+): ...  # strength 11: ServiceValidationError, no session opened
+async def test_machine_off(hass, machine): ...  # HomeAssistantError "machine_off"
+async def test_machine_blocked(
+    hass, machine
+): ...  # MachineBlockedError: message names "fill water"
 async def test_returns_before_drink_is_done(hass, machine): ...
-async def test_status_follows_drink(hass, machine): ...       # starting, brewing, done; disconnected; statistics refreshed
+async def test_status_follows_drink(
+    hass, machine
+): ...  # starting, brewing, done; disconnected; statistics refreshed
 async def test_waits_for_running_statistics_read(hass, machine): ...
-async def test_connection_lost_during_drink(hass, machine): ...  # tracking ends, session closed, next poll works
-async def test_second_drink_while_brewing(hass, machine): ... # HomeAssistantError "already_brewing"
+async def test_connection_lost_during_drink(
+    hass, machine
+): ...  # tracking ends, session closed, next poll works
+async def test_second_drink_while_brewing(
+    hass, machine
+): ...  # HomeAssistantError "already_brewing"
 async def test_stuck_progress_ends_after_5_minutes(hass, machine): ...
-async def test_unload_during_drink(hass, machine): ...        # task cancelled, disconnected
+async def test_unload_during_drink(hass, machine): ...  # task cancelled, disconnected
 ```
 
 - [ ] **Step 2:** Run them. Expected: FAIL.
