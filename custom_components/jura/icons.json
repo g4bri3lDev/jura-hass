@@ -151,7 +151,7 @@
         "default": "mdi:water-opacity"
       },
       "filter_remaining": {
-        "default": "mdi:water-filter"
+        "default": "mdi:air-filter"
       },
       "status": {
         "default": "mdi:coffee-maker",
