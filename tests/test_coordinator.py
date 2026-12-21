@@ -134,7 +134,7 @@ async def advance_without_waiting(hass, freezer, seconds: float) -> None:
     "error", [MachineDisconnectedError("lost"), BleakError("lost"), TimeoutError()]
 )
 @pytest.mark.parametrize("attribute", ["error", "read_error"])
-async def test_errors_are_logged_once_and_recover(
+async def test_errors_are_not_alarming_and_recover(
     hass, freezer, machine, runtime, caplog, error, attribute
 ) -> None:
     setattr(machine, attribute, error)
@@ -142,15 +142,30 @@ async def test_errors_are_logged_once_and_recover(
     await advance(hass, freezer, 180, on=True)
     assert runtime.status.last_update_success is False
     assert runtime.statistics.last_update_success is False
-    problems = [
-        r for r in caplog.records if r.levelno >= logging.WARNING and "jura" in r.name
+    # Happens at every switch-off and when the app connects: one note per coordinator
+    records = [
+        r for r in caplog.records if r.levelno >= logging.INFO and "jura" in r.name
     ]
-    assert len(problems) == 2  # one per coordinator
+    assert [r.levelno for r in records] == [logging.INFO, logging.INFO]
     setattr(machine, attribute, None)
     await advance(hass, freezer, 90, on=True)
     assert runtime.status.data is JuraStatus.READY
     # A failed statistics read is retried soon, not after 15 minutes
     assert runtime.statistics.last_update_success is True
+
+
+async def test_failure_at_switch_off_does_not_cause_an_extra_read(
+    hass, freezer, machine, runtime
+) -> None:
+    await switch_on(hass)
+    machine.error = BleakError("off")
+    await advance(hass, freezer, 180)
+    await runtime.statistics.async_refresh()  # was still waiting when it went off
+    machine.error = None
+    machine.calls.clear()
+    await switch_on(hass)
+    await advance(hass, freezer, 300, on=True)
+    assert machine.calls.count("get_stats") == 1
 
 
 async def test_rejected_pin_starts_reauth(hass, machine, runtime) -> None:

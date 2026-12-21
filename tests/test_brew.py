@@ -253,6 +253,77 @@ async def test_waits_for_a_running_statistics_read(hass, machine) -> None:
     assert machine.max_open_sessions == 1
 
 
+async def order_behind_statistics_read(hass, machine, entry) -> asyncio.Task[None]:
+    machine.stats_gate = asyncio.Event()
+    entry.runtime_data.statistics.async_refresh_soon()
+    for _ in range(20):
+        await asyncio.sleep(0)
+    order = hass.async_create_task(brew(hass))
+    for _ in range(20):
+        await asyncio.sleep(0)
+    return order
+
+
+async def test_withdrawn_order_is_not_made(hass, machine) -> None:
+    """A script that is stopped while waiting must not pour coffee later."""
+    entry = await setup_entry(hass)
+    order = await order_behind_statistics_read(hass, machine, entry)
+    order.cancel()
+    await asyncio.sleep(0)
+    machine.stats_gate.set()
+    await finish(hass)
+    assert machine.brews == []
+    assert entry.runtime_data.brewer.is_brewing is False
+
+
+async def test_order_withdrawn_while_it_is_sent_is_still_followed(
+    hass, machine
+) -> None:
+    await setup_entry(hass)
+    machine.progress = [BREWING, DONE]
+    machine.brew_gate = asyncio.Event()
+    order = hass.async_create_task(brew(hass))
+    while not machine.brew_waiting:  # noqa: ASYNC110
+        await asyncio.sleep(0)
+    order.cancel()
+    await asyncio.sleep(0)
+    machine.stats = MachineStats(total_count=8738, product_counts={})
+    machine.brew_gate.set()
+    await finish(hass)
+    assert machine.progress == []
+    assert state(hass, "sensor", "total_drinks") == "8738"
+
+
+@pytest.mark.parametrize("progress", [STARTING, BREWING])
+async def test_drink_started_at_the_machine(hass, machine, progress) -> None:
+    await setup_entry(hass)
+    machine.progress_before = progress
+    with pytest.raises(HomeAssistantError, match="already"):
+        await brew(hass)
+    assert machine.brews == []
+
+
+async def test_previous_drink_still_shown_as_done(hass, machine) -> None:
+    await setup_entry(hass)
+    machine.progress_before = DONE
+    machine.progress = [DONE, DONE, STARTING, BREWING, DONE, BREWING]
+    await brew(hass)
+    await finish(hass)
+    assert machine.progress == [BREWING]  # followed to the second done, no further
+
+
+@pytest.mark.parametrize("error", [BleakError("dropped"), TimeoutError()])
+async def test_unknown_whether_the_order_arrived(hass, machine, error) -> None:
+    await setup_entry(hass)
+    reads = machine.calls.count("get_stats")
+    machine.brew_error = error
+    with pytest.raises(HomeAssistantError, match="may have been started"):
+        await brew(hass)
+    await finish(hass)
+    assert machine.calls.count("get_stats") == reads + 1
+    assert machine.open_sessions == 0
+
+
 async def test_unload_during_a_drink(hass, machine) -> None:
     entry = await setup_entry(hass)
     machine.progress = [BREWING] * 1_000_000

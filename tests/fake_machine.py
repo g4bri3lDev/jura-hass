@@ -25,6 +25,8 @@ class FakeMachine:
     """Counts sessions and calls; raises `error` when connecting or `read_error` later."""
 
     alert_bits: set[int] = field(default_factory=lambda: {13, 36, 37})
+    # Reported before a drink is ordered, and then one after the other
+    progress_before: BrewProgress = field(default_factory=lambda: BrewProgress(0, 0))
     progress: list[BrewProgress | Exception] = field(default_factory=list)
     stats: MachineStats = field(
         default_factory=lambda: MachineStats(
@@ -44,6 +46,8 @@ class FakeMachine:
     read_error: Exception | None = None
     brew_error: Exception | None = None
     stats_gate: asyncio.Event | None = None
+    brew_gate: asyncio.Event | None = None
+    brew_waiting: bool = False
     calls: list[str] = field(default_factory=list)
     brews: list[tuple[Product, dict[str, Any]]] = field(default_factory=list)
     opened_with: list[dict[str, Any]] = field(default_factory=list)
@@ -85,6 +89,8 @@ class FakeMachine:
 
     async def get_progress(self) -> BrewProgress:
         await self._call("get_progress")
+        if not self.brews:
+            return self.progress_before
         progress = self.progress.pop(0) if self.progress else BrewProgress(0, 0)
         if isinstance(progress, Exception):
             raise progress
@@ -108,6 +114,9 @@ class FakeMachine:
 
     async def brew(self, product: Product, **options: Any) -> None:
         await self._call("brew")
+        if self.brew_gate is not None:
+            self.brew_waiting = True
+            await self.brew_gate.wait()
         if self.brew_error is not None:
             raise self.brew_error
         self.brews.append((product, options))

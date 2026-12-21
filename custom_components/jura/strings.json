@@ -271,6 +271,9 @@
     "already_brewing": {
       "message": "The machine is already making a drink."
     },
+    "brew_uncertain": {
+      "message": "The connection was lost while ordering. The drink may have been started, so check the machine before trying again."
+    },
     "command_failed": {
       "message": "The machine did not accept the command: {error}"
     },

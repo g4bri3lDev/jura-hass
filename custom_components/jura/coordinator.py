@@ -11,7 +11,10 @@ from homeassistant.config_entries import ConfigEntry
 from homeassistant.const import CONF_ADDRESS
 from homeassistant.core import CALLBACK_TYPE, HomeAssistant, callback
 from homeassistant.exceptions import ConfigEntryAuthFailed
-from homeassistant.helpers.update_coordinator import DataUpdateCoordinator, UpdateFailed
+from homeassistant.helpers.update_coordinator import (
+    DataUpdateCoordinator,
+    UpdateFailedUnreachable,
+)
 from py_jura import (
     InvalidPinError,
     JuraError,
@@ -114,11 +117,16 @@ class JuraCoordinator[DataT](DataUpdateCoordinator[DataT]):
                 translation_domain=DOMAIN, translation_key="invalid_pin"
             ) from err
         except (JuraError, BleakError, TimeoutError) as err:
-            raise UpdateFailed(
+            # Expected at every switch-off and when the J.O.E. app connects, so this is
+            # not logged as an error
+            raise UpdateFailedUnreachable(
                 translation_domain=DOMAIN,
                 translation_key="update_failed",
                 translation_placeholders={"error": str(err) or type(err).__name__},
-                retry_after=RETRY_INTERVAL.total_seconds(),
+                # While off, a leftover delay would cause an extra read at switch-on
+                retry_after=RETRY_INTERVAL.total_seconds()
+                if self._presence.is_on
+                else None,
             ) from err
 
     @abstractmethod

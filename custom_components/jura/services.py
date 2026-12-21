@@ -12,7 +12,7 @@ from py_jura import InvalidPinError, Product, Temperature
 from py_jura.machines import MACHINES
 from py_jura.products import ProductDefinition
 
-from .brewing import BrewOptions
+from .brewing import BrewOptions, BrewResult
 from .const import CONF_ARTICLE_NUMBER, DOMAIN
 from .coordinator import JuraConfigEntry
 
@@ -139,12 +139,12 @@ async def _async_brew(call: ServiceCall) -> None:
     accepted: asyncio.Future[None] = hass.loop.create_future()
 
     async def _brew_and_follow() -> None:
-        followed = await runtime.brewer.async_brew(
+        result = await runtime.brewer.async_brew(
             product, options, accepted, runtime.status.async_set_updated_data
         )
-        if accepted.exception() is not None:
+        if result is BrewResult.NOT_SENT:
             return
-        if not followed:
+        if result is BrewResult.LOST:
             runtime.status.async_refresh_soon()
         runtime.statistics.async_refresh_soon()
 
