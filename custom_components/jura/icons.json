@@ -1,0 +1,174 @@
+{
+  "entity": {
+    "button": {
+      "switch_off": {
+        "default": "mdi:power"
+      }
+    },
+    "sensor": {
+      "cleaning_remaining": {
+        "default": "mdi:spray-bottle"
+      },
+      "count_americano": {
+        "default": "mdi:coffee"
+      },
+      "count_cafe_barista": {
+        "default": "mdi:coffee"
+      },
+      "count_cappuccino": {
+        "default": "mdi:coffee"
+      },
+      "count_cappuccino_big": {
+        "default": "mdi:coffee"
+      },
+      "count_chocolate_milk_foam": {
+        "default": "mdi:coffee"
+      },
+      "count_coffee": {
+        "default": "mdi:coffee"
+      },
+      "count_coffee_big": {
+        "default": "mdi:coffee"
+      },
+      "count_cortado": {
+        "default": "mdi:coffee"
+      },
+      "count_espresso": {
+        "default": "mdi:coffee"
+      },
+      "count_espresso_doppio": {
+        "default": "mdi:coffee"
+      },
+      "count_espresso_macchiato": {
+        "default": "mdi:coffee"
+      },
+      "count_flat_white": {
+        "default": "mdi:coffee"
+      },
+      "count_hot_water": {
+        "default": "mdi:coffee"
+      },
+      "count_hot_water_big": {
+        "default": "mdi:coffee"
+      },
+      "count_hot_water_green_tea": {
+        "default": "mdi:coffee"
+      },
+      "count_latte_macchiato": {
+        "default": "mdi:coffee"
+      },
+      "count_latte_macchiato_big": {
+        "default": "mdi:coffee"
+      },
+      "count_long_black": {
+        "default": "mdi:coffee"
+      },
+      "count_lungo_barista": {
+        "default": "mdi:coffee"
+      },
+      "count_milk_big": {
+        "default": "mdi:coffee"
+      },
+      "count_milk_coffee": {
+        "default": "mdi:coffee"
+      },
+      "count_milk_coffee_big": {
+        "default": "mdi:coffee"
+      },
+      "count_milk_foam": {
+        "default": "mdi:coffee"
+      },
+      "count_milk_portion": {
+        "default": "mdi:coffee"
+      },
+      "count_mocaccino": {
+        "default": "mdi:coffee"
+      },
+      "count_pot": {
+        "default": "mdi:coffee"
+      },
+      "count_pot_speed": {
+        "default": "mdi:coffee"
+      },
+      "count_raf_coffee": {
+        "default": "mdi:coffee"
+      },
+      "count_ristretto": {
+        "default": "mdi:coffee"
+      },
+      "count_two_cafe_baristas": {
+        "default": "mdi:coffee"
+      },
+      "count_two_cappuccini": {
+        "default": "mdi:coffee"
+      },
+      "count_two_coffees": {
+        "default": "mdi:coffee"
+      },
+      "count_two_coffees_ena": {
+        "default": "mdi:coffee"
+      },
+      "count_two_cortados": {
+        "default": "mdi:coffee"
+      },
+      "count_two_espressi": {
+        "default": "mdi:coffee"
+      },
+      "count_two_espressi_ena": {
+        "default": "mdi:coffee"
+      },
+      "count_two_espresso_macchiati": {
+        "default": "mdi:coffee"
+      },
+      "count_two_flat_whites": {
+        "default": "mdi:coffee"
+      },
+      "count_two_latte_macchiati": {
+        "default": "mdi:coffee"
+      },
+      "count_two_lungo_baristas": {
+        "default": "mdi:coffee"
+      },
+      "count_two_lungos": {
+        "default": "mdi:coffee"
+      },
+      "count_two_milk_coffees": {
+        "default": "mdi:coffee"
+      },
+      "count_two_milk_foam": {
+        "default": "mdi:coffee"
+      },
+      "count_two_milk_portions": {
+        "default": "mdi:coffee"
+      },
+      "count_two_ristretti": {
+        "default": "mdi:coffee"
+      },
+      "count_xl_lungo": {
+        "default": "mdi:coffee"
+      },
+      "descaling_remaining": {
+        "default": "mdi:water-opacity"
+      },
+      "filter_remaining": {
+        "default": "mdi:water-filter"
+      },
+      "status": {
+        "default": "mdi:coffee-maker",
+        "state": {
+          "brewing": "mdi:coffee-maker-outline",
+          "done": "mdi:coffee",
+          "empty_grounds": "mdi:delete-alert",
+          "empty_tray": "mdi:tray-alert",
+          "fill_water": "mdi:water-alert",
+          "insert_tray": "mdi:tray-arrow-down",
+          "needs_attention": "mdi:alert",
+          "no_beans": "mdi:seed-off"
+        }
+      },
+      "total_drinks": {
+        "default": "mdi:counter"
+      }
+    }
+  }
+}

@@ -9,6 +9,7 @@ from freezegun.api import FrozenDateTimeFactory
 from homeassistant.components.bluetooth import BluetoothServiceInfoBleak
 from homeassistant.const import CONF_ADDRESS, CONF_PIN
 from homeassistant.core import HomeAssistant
+from homeassistant.helpers import entity_registry as er
 from pytest_homeassistant.common import MockConfigEntry, async_fire_time_changed
 from pytest_homeassistant.components.bluetooth import (
     inject_bluetooth_service_info_bleak,
@@ -99,3 +100,31 @@ async def advance(
             inject_advert(hass)
         async_fire_time_changed(hass)
         await hass.async_block_till_done(wait_background_tasks=True)
+
+
+async def setup_entry(
+    hass: HomeAssistant, entry: MockConfigEntry | None = None, *, on: bool = True
+) -> MockConfigEntry:
+    """Set up the integration with the machine switched on or off."""
+    entry = entry or make_entry()
+    entry.add_to_hass(hass)
+    assert await hass.config_entries.async_setup(entry.entry_id)
+    if on:
+        # After the setup: with a frozen clock, Home Assistant forgets earlier adverts
+        inject_advert(hass)
+    await hass.async_block_till_done(wait_background_tasks=True)
+    return entry
+
+
+def entity_id(hass: HomeAssistant, platform: str, key: str) -> str:
+    """Return the ID of the entity with the given unique ID suffix."""
+    found = er.async_get(hass).async_get_entity_id(platform, DOMAIN, f"{ADDRESS}_{key}")
+    assert found is not None, key
+    return found
+
+
+def state(hass: HomeAssistant, platform: str, key: str) -> str:
+    """Return the state of the entity with the given unique ID suffix."""
+    entity_state = hass.states.get(entity_id(hass, platform, key))
+    assert entity_state is not None, key
+    return entity_state.state

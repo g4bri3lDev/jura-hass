@@ -46,7 +46,231 @@
       }
     }
   },
+  "entity": {
+    "button": {
+      "switch_off": {
+        "name": "Switch off"
+      }
+    },
+    "sensor": {
+      "cleaning_remaining": {
+        "name": "Cleaning remaining"
+      },
+      "count_americano": {
+        "name": "Americano count",
+        "unit_of_measurement": "drinks"
+      },
+      "count_cafe_barista": {
+        "name": "Caffè Barista count",
+        "unit_of_measurement": "drinks"
+      },
+      "count_cappuccino": {
+        "name": "Cappuccino count",
+        "unit_of_measurement": "drinks"
+      },
+      "count_cappuccino_big": {
+        "name": "Large cappuccino count",
+        "unit_of_measurement": "drinks"
+      },
+      "count_chocolate_milk_foam": {
+        "name": "Chocolate milk foam count",
+        "unit_of_measurement": "drinks"
+      },
+      "count_coffee": {
+        "name": "Coffee count",
+        "unit_of_measurement": "drinks"
+      },
+      "count_coffee_big": {
+        "name": "Large coffee count",
+        "unit_of_measurement": "drinks"
+      },
+      "count_cortado": {
+        "name": "Cortado count",
+        "unit_of_measurement": "drinks"
+      },
+      "count_espresso": {
+        "name": "Espresso count",
+        "unit_of_measurement": "drinks"
+      },
+      "count_espresso_doppio": {
+        "name": "Espresso doppio count",
+        "unit_of_measurement": "drinks"
+      },
+      "count_espresso_macchiato": {
+        "name": "Espresso macchiato count",
+        "unit_of_measurement": "drinks"
+      },
+      "count_flat_white": {
+        "name": "Flat white count",
+        "unit_of_measurement": "drinks"
+      },
+      "count_hot_water": {
+        "name": "Hot water count",
+        "unit_of_measurement": "drinks"
+      },
+      "count_hot_water_big": {
+        "name": "Large hot water count",
+        "unit_of_measurement": "drinks"
+      },
+      "count_hot_water_green_tea": {
+        "name": "Hot water for green tea count",
+        "unit_of_measurement": "drinks"
+      },
+      "count_latte_macchiato": {
+        "name": "Latte macchiato count",
+        "unit_of_measurement": "drinks"
+      },
+      "count_latte_macchiato_big": {
+        "name": "Large latte macchiato count",
+        "unit_of_measurement": "drinks"
+      },
+      "count_long_black": {
+        "name": "Long black count",
+        "unit_of_measurement": "drinks"
+      },
+      "count_lungo_barista": {
+        "name": "Lungo barista count",
+        "unit_of_measurement": "drinks"
+      },
+      "count_milk_big": {
+        "name": "Large milk count",
+        "unit_of_measurement": "drinks"
+      },
+      "count_milk_coffee": {
+        "name": "Milk coffee count",
+        "unit_of_measurement": "drinks"
+      },
+      "count_milk_coffee_big": {
+        "name": "Large milk coffee count",
+        "unit_of_measurement": "drinks"
+      },
+      "count_milk_foam": {
+        "name": "Milk foam count",
+        "unit_of_measurement": "drinks"
+      },
+      "count_milk_portion": {
+        "name": "Milk portion count",
+        "unit_of_measurement": "drinks"
+      },
+      "count_mocaccino": {
+        "name": "Mocaccino count",
+        "unit_of_measurement": "drinks"
+      },
+      "count_pot": {
+        "name": "Pot of coffee count",
+        "unit_of_measurement": "drinks"
+      },
+      "count_pot_speed": {
+        "name": "Pot of coffee (fast) count",
+        "unit_of_measurement": "drinks"
+      },
+      "count_raf_coffee": {
+        "name": "Raf coffee count",
+        "unit_of_measurement": "drinks"
+      },
+      "count_ristretto": {
+        "name": "Ristretto count",
+        "unit_of_measurement": "drinks"
+      },
+      "count_two_cafe_baristas": {
+        "name": "Two Caffè Barista count",
+        "unit_of_measurement": "drinks"
+      },
+      "count_two_cappuccini": {
+        "name": "Two cappuccini count",
+        "unit_of_measurement": "drinks"
+      },
+      "count_two_coffees": {
+        "name": "Two coffees count",
+        "unit_of_measurement": "drinks"
+      },
+      "count_two_coffees_ena": {
+        "name": "Two coffees (double preparation) count",
+        "unit_of_measurement": "drinks"
+      },
+      "count_two_cortados": {
+        "name": "Two cortados count",
+        "unit_of_measurement": "drinks"
+      },
+      "count_two_espressi": {
+        "name": "Two espressi count",
+        "unit_of_measurement": "drinks"
+      },
+      "count_two_espressi_ena": {
+        "name": "Two espressi (double preparation) count",
+        "unit_of_measurement": "drinks"
+      },
+      "count_two_espresso_macchiati": {
+        "name": "Two espresso macchiati count",
+        "unit_of_measurement": "drinks"
+      },
+      "count_two_flat_whites": {
+        "name": "Two flat whites count",
+        "unit_of_measurement": "drinks"
+      },
+      "count_two_latte_macchiati": {
+        "name": "Two latte macchiati count",
+        "unit_of_measurement": "drinks"
+      },
+      "count_two_lungo_baristas": {
+        "name": "Two lungo baristas count",
+        "unit_of_measurement": "drinks"
+      },
+      "count_two_lungos": {
+        "name": "Two lungos count",
+        "unit_of_measurement": "drinks"
+      },
+      "count_two_milk_coffees": {
+        "name": "Two milk coffees count",
+        "unit_of_measurement": "drinks"
+      },
+      "count_two_milk_foam": {
+        "name": "Two milk foam count",
+        "unit_of_measurement": "drinks"
+      },
+      "count_two_milk_portions": {
+        "name": "Two milk portions count",
+        "unit_of_measurement": "drinks"
+      },
+      "count_two_ristretti": {
+        "name": "Two ristretti count",
+        "unit_of_measurement": "drinks"
+      },
+      "count_xl_lungo": {
+        "name": "XL lungo count",
+        "unit_of_measurement": "drinks"
+      },
+      "descaling_remaining": {
+        "name": "Descaling remaining"
+      },
+      "filter_remaining": {
+        "name": "Filter remaining"
+      },
+      "status": {
+        "name": "Status",
+        "state": {
+          "brewing": "Brewing",
+          "done": "Done",
+          "empty_grounds": "Empty grounds",
+          "empty_tray": "Empty tray",
+          "fill_water": "Fill water",
+          "insert_tray": "Insert tray",
+          "needs_attention": "Needs attention",
+          "no_beans": "No beans",
+          "ready": "Ready",
+          "starting": "Starting"
+        }
+      },
+      "total_drinks": {
+        "name": "Total drinks",
+        "unit_of_measurement": "drinks"
+      }
+    }
+  },
   "exceptions": {
+    "command_failed": {
+      "message": "The machine did not accept the command: {error}"
+    },
     "invalid_pin": {
       "message": "The machine needs a PIN or rejected the stored one."
     },

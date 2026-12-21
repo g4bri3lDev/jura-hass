@@ -90,7 +90,12 @@ class JuraCoordinator[DataT](DataUpdateCoordinator[DataT]):
         else:
             self.update_interval = None
             self._async_unsub_refresh()
+            self._async_switched_off()
             self.async_update_listeners()
+
+    @callback
+    def _async_switched_off(self) -> None:
+        """Handle the machine being switched off."""
 
     @override
     async def _async_update_data(self) -> DataT:
@@ -120,6 +125,12 @@ class JuraStatusCoordinator(JuraCoordinator[JuraStatus]):
 
     _interval = STATUS_INTERVAL
     _timeout = STATUS_TIMEOUT
+
+    @callback
+    @override
+    def _async_switched_off(self) -> None:
+        # Otherwise the old status would show up again at the next switch-on
+        self.data = None  # type: ignore[assignment]
 
     @override
     async def _async_read(self, machine: JuraMachine) -> JuraStatus:

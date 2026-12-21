@@ -19,3 +19,4 @@ RETRY_INTERVAL: Final = timedelta(seconds=60)
 # Seconds for connecting and reading. Reading all counts takes 10 to 20 seconds.
 STATUS_TIMEOUT: Final = 30
 STATISTICS_TIMEOUT: Final = 90
+COMMAND_TIMEOUT: Final = 30
