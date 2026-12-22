@@ -24,5 +24,5 @@
   "requirements": [
     "py-jura==0.3.2"
   ],
-  "version": "0.0.0"
+  "version": "0.1.0"
 }
