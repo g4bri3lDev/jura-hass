@@ -22,7 +22,7 @@
     "py_jura"
   ],
   "requirements": [
-    "py-jura==0.3.1"
+    "py-jura==0.3.2"
   ],
   "version": "0.0.0"
 }
