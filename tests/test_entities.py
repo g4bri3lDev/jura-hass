@@ -54,8 +54,8 @@ async def test_default_entities(hass, machine) -> None:
 async def test_values(hass, machine) -> None:
     await setup_entry(hass)
     assert state(hass, "sensor", "total_drinks") == "8737"
-    assert state(hass, "sensor", "cleaning_remaining") == "20"
-    assert state(hass, "sensor", "filter_remaining") == "30"
+    assert state(hass, "sensor", "cleaning_remaining") == "80"
+    assert state(hass, "sensor", "filter_remaining") == "70"
     total = hass.states.get(entity_id(hass, "sensor", "total_drinks"))
     assert total.attributes["state_class"] == "total_increasing"
     assert total.name == "E8 Total drinks"
@@ -104,7 +104,7 @@ async def test_counts_survive_switching_off(hass, freezer, machine) -> None:
     await setup_entry(hass)
     await switch_off(hass, freezer, machine)
     assert state(hass, "sensor", "total_drinks") == "8737"
-    assert state(hass, "sensor", "cleaning_remaining") == "20"
+    assert state(hass, "sensor", "cleaning_remaining") == "80"
 
 
 async def test_counts_survive_failed_reads(hass, freezer, machine) -> None:
@@ -136,7 +136,7 @@ async def test_descaling_appears_when_reported(hass, freezer, machine) -> None:
     assert registry.async_get_entity_id("sensor", DOMAIN, unique_id) is None
     machine.percentages["decalc"] = 55
     await advance(hass, freezer, 16 * 60, on=True)
-    assert state(hass, "sensor", "descaling_remaining") == "55"
+    assert state(hass, "sensor", "descaling_remaining") == "45"
     del machine.percentages["decalc"]
     await advance(hass, freezer, 16 * 60, on=True)
     assert state(hass, "sensor", "descaling_remaining") == STATE_UNAVAILABLE

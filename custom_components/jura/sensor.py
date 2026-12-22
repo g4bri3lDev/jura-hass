@@ -55,13 +55,18 @@ TOTAL_DRINKS = JuraStatisticsDescription(
 
 
 def _remaining(key: str, maintenance: str) -> JuraStatisticsDescription:
+    def value(data: JuraStatistics) -> int | None:
+        # The machine counts up to 100, when the maintenance is due
+        used = data.maintenance.percentages.get(maintenance)
+        return None if used is None else 100 - used
+
     return JuraStatisticsDescription(
         key=key,
         translation_key=key,
         native_unit_of_measurement=PERCENTAGE,
         state_class=SensorStateClass.MEASUREMENT,
         entity_category=EntityCategory.DIAGNOSTIC,
-        value_fn=lambda data: data.maintenance.percentages.get(maintenance),
+        value_fn=value,
     )
 
 
