@@ -16,10 +16,11 @@ STATUS_INTERVAL: Final = timedelta(seconds=60)
 STATISTICS_INTERVAL: Final = timedelta(minutes=15)
 RETRY_INTERVAL: Final = timedelta(seconds=60)
 
-# Seconds for connecting and reading. Reading all counts takes 10 to 20 seconds.
-STATUS_TIMEOUT: Final = 30
+# Seconds for connecting and reading. After connecting, the machine needs about 9 seconds
+# before it reports a valid status or takes commands. Reading all counts takes 10 to 20.
+STATUS_TIMEOUT: Final = 45
 STATISTICS_TIMEOUT: Final = 90
-COMMAND_TIMEOUT: Final = 30
+COMMAND_TIMEOUT: Final = 45
 
 # Seconds between progress reads, for a drink to start, and for the whole drink
 PROGRESS_INTERVAL: Final = 2

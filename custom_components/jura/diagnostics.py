@@ -52,6 +52,8 @@ async def async_get_config_entry_diagnostics(
         if advertisement is not None
         else None,
         "status": runtime.status.data_or_none,
+        "alerts": list(runtime.status.alerts),
+        "progress_state": runtime.status.progress_state,
         "status_success": runtime.status.last_update_success,
         "statistics": _statistics(statistics) if statistics is not None else None,
         "statistics_success": runtime.statistics.last_update_success,

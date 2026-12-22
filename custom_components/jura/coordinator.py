@@ -139,6 +139,9 @@ class JuraStatusCoordinator(JuraCoordinator[JuraStatus]):
 
     _interval = STATUS_INTERVAL
     _timeout = STATUS_TIMEOUT
+    # Last raw reading, for diagnostics
+    alerts: tuple[str, ...] = ()
+    progress_state: int | None = None
 
     @callback
     @override
@@ -148,8 +151,18 @@ class JuraStatusCoordinator(JuraCoordinator[JuraStatus]):
 
     @override
     async def _async_read(self, machine: JuraMachine) -> JuraStatus:
-        alerts = (await machine.get_status()).alerts
-        return derive_status(alerts, await machine.get_progress())
+        status = await machine.get_status()
+        if not status.initialized:
+            # Its alerts mean nothing yet; showing them would claim it is ready
+            raise UpdateFailedUnreachable(
+                translation_domain=DOMAIN, translation_key="machine_starting"
+            )
+        alerts = status.alerts
+        progress = await machine.get_progress()
+        self.alerts = tuple(alert.key for alert in alerts)
+        self.progress_state = progress.state
+        _LOGGER.debug("Alerts %s, progress 0x%02X", self.alerts, progress.state)
+        return derive_status(alerts, progress)
 
 
 class JuraStatisticsCoordinator(JuraCoordinator[JuraStatistics]):

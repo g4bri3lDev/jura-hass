@@ -86,6 +86,20 @@ async def test_status_follows_alerts_and_switching_off(hass, freezer, machine) -
     assert state(hass, "sensor", "status") == STATE_UNAVAILABLE
 
 
+async def test_status_unknown_until_the_machine_is_initialized(
+    hass, freezer, machine
+) -> None:
+    """Right after connecting, the machine reports no real alerts for some seconds."""
+    machine.initialized = False
+    machine.alert_bits = set()
+    await setup_entry(hass)
+    assert state(hass, "sensor", "status") == STATE_UNAVAILABLE
+    machine.initialized = True
+    machine.alert_bits = {1}
+    await advance(hass, freezer, 70, on=True)
+    assert state(hass, "sensor", "status") == "fill_water"
+
+
 async def test_counts_survive_switching_off(hass, freezer, machine) -> None:
     await setup_entry(hass)
     await switch_off(hass, freezer, machine)
@@ -162,8 +176,16 @@ async def press_switch_off(hass: HomeAssistant) -> None:
 async def test_switch_off_button(hass, freezer, machine) -> None:
     await setup_entry(hass)
     assert state(hass, "button", "switch_off") == STATE_UNKNOWN
+    machine.calls.clear()
     await press_switch_off(hass)
-    assert "shutdown" in machine.calls
+    # The machine takes commands only once it is initialized, which the status waits for
+    assert machine.calls == ["get_status", "shutdown"]
+    machine.initialized = False
+    machine.calls.clear()
+    with pytest.raises(HomeAssistantError, match="still starting"):
+        await press_switch_off(hass)
+    assert "shutdown" not in machine.calls
+    machine.initialized = True
     machine.error = BleakError("busy")
     with pytest.raises(HomeAssistantError, match="busy"):
         await press_switch_off(hass)

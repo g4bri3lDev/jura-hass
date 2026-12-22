@@ -132,6 +132,14 @@ async def test_machine_off(hass, machine) -> None:
     assert machine.opened_with == []
 
 
+async def test_machine_not_initialized(hass, machine) -> None:
+    await setup_entry(hass)
+    machine.initialized = False
+    with pytest.raises(HomeAssistantError, match="still starting"):
+        await brew(hass)
+    assert machine.brews == []
+
+
 async def test_machine_blocked(hass, machine) -> None:
     await setup_entry(hass)
     machine.brew_error = MachineBlockedError([DEFINITION.alerts[1]])

@@ -8,6 +8,7 @@ from typing import Any, Self
 from py_jura import (
     BrewProgress,
     MachineInfo,
+    MachineNotReadyError,
     MachineStats,
     MachineStatus,
     MaintenanceStats,
@@ -25,6 +26,7 @@ class FakeMachine:
     """Counts sessions and calls; raises `error` when connecting or `read_error` later."""
 
     alert_bits: set[int] = field(default_factory=lambda: {13, 36, 37})
+    initialized: bool = True
     # Reported before a drink is ordered, and then one after the other
     progress_before: BrewProgress = field(default_factory=lambda: BrewProgress(0, 0))
     progress: list[BrewProgress | Exception] = field(default_factory=list)
@@ -85,7 +87,10 @@ class FakeMachine:
 
     async def get_status(self) -> MachineStatus:
         await self._call("get_status")
-        return MachineStatus([DEFINITION.alerts[b] for b in sorted(self.alert_bits)])
+        return MachineStatus(
+            [DEFINITION.alerts[b] for b in sorted(self.alert_bits)],
+            initialized=self.initialized,
+        )
 
     async def get_progress(self) -> BrewProgress:
         await self._call("get_progress")
@@ -119,6 +124,8 @@ class FakeMachine:
             await self.brew_gate.wait()
         if self.brew_error is not None:
             raise self.brew_error
+        if not self.initialized:
+            raise MachineNotReadyError("not ready")
         self.brews.append((product, options))
 
     async def shutdown(self) -> None:

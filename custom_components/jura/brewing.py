@@ -14,6 +14,7 @@ from py_jura import (
     JuraError,
     JuraMachine,
     MachineBlockedError,
+    MachineNotReadyError,
     Product,
     Temperature,
 )
@@ -86,6 +87,9 @@ class JuraBrewer:
             result = BrewResult.NOT_SENT
         except InvalidPinError as err:
             _fail(accepted, _error("invalid_pin"), err)
+        except MachineNotReadyError as err:
+            _fail(accepted, _error("machine_starting"), err)
+            result = BrewResult.NOT_SENT
         except HomeAssistantError as err:
             _fail(accepted, err, err.__cause__)
         except (JuraError, BleakError, TimeoutError, ValueError) as err:

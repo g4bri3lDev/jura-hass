@@ -286,6 +286,9 @@
     "machine_off": {
       "message": "The machine is off, or the J.O.E. app is connected to it."
     },
+    "machine_starting": {
+      "message": "The machine is still starting up. Try again in a few seconds."
+    },
     "option_not_supported": {
       "message": "{product} has no {option} setting on this machine."
     },

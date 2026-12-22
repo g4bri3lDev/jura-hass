@@ -2,7 +2,7 @@
 
 Shows whether your JURA coffee machine is on, what it needs and how much it has made, and makes drinks from automations. It works locally over Bluetooth.
 
-It connects only for a moment at a time, so the J.O.E. app keeps working and no Bluetooth proxy slot stays occupied.
+It connects only for about 10 seconds a minute, and only while the machine is on. The J.O.E. app can connect in between, and no Bluetooth proxy slot stays occupied.
 
 ## Requirements
 
@@ -86,7 +86,7 @@ actions:
 ## How it updates
 
 - **Power** comes from the machine's Bluetooth adverts, without connecting. It turns off 90 seconds after the last advert.
-- **Status** is read once a minute while the machine is on, and every 2 seconds during a drink started from Home Assistant.
+- **Status** is read once a minute while the machine is on, and every 2 seconds during a drink started from Home Assistant. Each reading takes about 10 seconds, because the machine needs that long after a connection to report its status.
 - **Counts and maintenance** are read at switch-on, every 15 minutes and after a drink started from Home Assistant.
 
 ## Known limitations

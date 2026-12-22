@@ -14,6 +14,8 @@ async def test_diagnostics(hass, hass_client, machine) -> None:
     result = await get_diagnostics_for_config_entry(hass, hass_client, entry)
     assert result["power"] is True
     assert result["status"] == "ready"
+    assert result["alerts"] == ["coffee_ready", "energy_safe", "active_rf_filter"]
+    assert result["progress_state"] == 0
     assert result["statistics"]["counts"]["product_counts"]["cappuccino"] == 268
     assert result["statistics"]["info"]["machine_version"] == "EF533M V01.18"
     assert result["advertisement"]["bluefrog_version"] == "5.8"

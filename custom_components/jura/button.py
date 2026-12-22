@@ -58,10 +58,16 @@ class JuraSwitchOffButton(JuraEntity, ButtonEntity):
         """Switch the machine off."""
         try:
             async with self._connection.session(COMMAND_TIMEOUT) as machine:
-                await machine.shutdown()
+                initialized = (await machine.get_status()).initialized
+                if initialized:
+                    await machine.shutdown()
         except (JuraError, BleakError, TimeoutError) as err:
             raise HomeAssistantError(
                 translation_domain=DOMAIN,
                 translation_key="command_failed",
                 translation_placeholders={"error": str(err) or type(err).__name__},
             ) from err
+        if not initialized:
+            raise HomeAssistantError(
+                translation_domain=DOMAIN, translation_key="machine_starting"
+            )
